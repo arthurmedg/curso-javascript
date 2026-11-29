@@ -1,13 +1,52 @@
 <!DOCTYPE html>
 <html lang="pt-br">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SWAPI</title>
-    <script src="./script.js"></script>
+
+    <link rel="icon" href="./assets/favicon-sw.png">
     <link rel="stylesheet" href="./style.css">
+
+    <script src="./script.js" defer></script>
+
+    <title>SWAPI - Personagens</title>
 </head>
+
 <body>
-    
+
+    <main>
+        <form class="form" id="form">
+            <h1>Pesquise sobre os personagens de Star Wars</h1>
+
+            <input 
+              type="search" 
+              class="input-search" 
+              id="input-search"
+              placeholder="Digite o nome..."
+              required
+            />
+
+            <button type="submit" id="btn-search" class="btn-search">Procurar</button>
+        </form>
+
+        <div class="buttons">
+            <button type="button" class="btn-prev" id="btn-prev">Anterior &lt;</button>
+            <button type="button" class="btn-next" id="btn-next">Próximo &gt;</button>
+        </div>  
+
+        <div class="people-data">
+            <img id="person-image" src="" alt="Foto do personagem" />
+
+            <div class="info">
+                <p>Nome: <span id="person-name">Carregando...</span></p>
+                <p>Altura: <span id="person-height">-</span></p>
+                <p>Peso: <span id="person-mass">-</span></p>
+                <p>Cor do cabelo: <span id="person-hair">-</span></p>
+                <p>Ano de nascimento: <span id="person-birth">-</span></p>
+            </div>
+        </div>
+    </main>
+
 </body>
 </html>
