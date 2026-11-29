@@ -2,6 +2,8 @@ const person_image = document.getElementById("person-image")
 const person_height = document.getElementById("person-height")
 const person_name = document.getElementById("person-name")
 const person_mass = document.getElementById("person-mass")
+const person_hair = document.getElementById("person-hair")
+const person_birth = document.getElementById("person-birth")
 const btn_search = document.getElementById("btn-search")
 const input_search = document.getElementById("input-search")
 const btn_prev = document.getElementById("btn-prev")
@@ -17,7 +19,11 @@ const searchPerson = (person) => {
 
         const found = data.find((item) => {
             const realId = item.url.replace("https://swapi.info/api/people/", "")
-            return item.name.toLowerCase().includes(String(person).toLowerCase()) || realId == person
+            
+            if (typeof person === "number") {
+                return realId == person
+            }
+            return item.name.toLowerCase().includes(person.toLowerCase())
         })
 
         const id = Number(found.url.replace("https://swapi.info/api/people/", ""))
@@ -26,6 +32,8 @@ const searchPerson = (person) => {
         person_name.innerText = found.name
         person_height.innerText = `${found.height} cm`
         person_mass.innerText = `${found.mass} kg`
+        person_hair.innerText = found.hair_color
+        person_birth.innerText = found.birth_year
         personID = id
     })
     .catch((err) => {
