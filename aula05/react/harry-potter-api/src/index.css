@@ -1,7 +1,14 @@
+* {
+  border: 0;
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+}
+
 :root {
   --color-primary: #d4a763;
   --color-black: #000;
   --color-light: #fff;
   --color-dark: #1a1a1a;
-  
+
 }
