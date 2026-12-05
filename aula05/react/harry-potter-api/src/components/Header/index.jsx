@@ -1,8 +1,11 @@
+import logoGitHub from "../../assets/logoGitHub.svg"
+import "./style.css"
+
 export const Header = () => {
     return (
         <header>
-            <span></span>
-            <img src="" alt="" />
+            <span>Arthur Medina</span>
+            <img src={logoGitHub} alt="" />
         </header>
     )
 }
